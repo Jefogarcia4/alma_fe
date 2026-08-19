@@ -1,0 +1,184 @@
+@import 'tailwindcss';
+
+/*
+  Sistema de diseño de Alma. La paleta nace del logo — el crema del círculo, el marco
+  casi negro, la cinta rosa, el verde de las hojas — pero los tonos de texto están
+  oscurecidos hasta cumplir WCAG AA (4.5:1) sobre el fondo crema.
+*/
+@theme {
+  /* ---- neutros cálidos: fondos ---- */
+  --color-cream-50: #fffdfb;
+  --color-cream-100: #faf5f0;
+  --color-cream-200: #f3e9e0;
+  --color-cream-300: #e6d7c9;
+  --color-cream-400: #d3bfae;
+
+  /* ---- tinta: textos y superficies oscuras ----
+     400 es decorativo (bordes, iconos inactivos); a partir de 500 todo pasa AA. */
+  --color-ink-400: #9a8578;
+  --color-ink-500: #6d5b4f; /* 5.95:1 sobre crema */
+  --color-ink-600: #52433a; /* 8.72:1 */
+  --color-ink-700: #3a2f28; /* 11.99:1 — texto del cuerpo */
+  --color-ink-800: #231c17;
+  --color-ink-900: #12100e; /* 17.52:1 — titulares */
+
+  /* ---- rosa de la cinta: color de marca ---- */
+  --color-blush-50: #fdf5f4;
+  --color-blush-100: #f9e8e6;
+  --color-blush-200: #f2d4d0;
+  --color-blush-300: #e7bfba;
+  --color-blush-400: #d29b93;
+  --color-blush-500: #b8756c;
+  --color-blush-600: #9d5f57; /* 4.61:1 — enlaces y acentos */
+  --color-blush-700: #7f4b45; /* 6.47:1 — errores */
+
+  /* ---- verde de las hojas: "usada" y sostenibilidad ---- */
+  --color-sage-100: #eaeee5;
+  --color-sage-300: #b0c09e;
+  --color-sage-500: #7d9063;
+  --color-sage-700: #55643f; /* 5.44:1 sobre sage-100 */
+
+  /* ---- latón: acento discreto ---- */
+  --color-brass-100: #f2e4cd;
+  --color-brass-300: #d9c294;
+  --color-brass-500: #a98c4f;
+  --color-brass-700: #735b32; /* 5.12:1 sobre brass-100 */
+
+  /* ---- tipografía ----
+     Fraunces da carácter cálido a los titulares sin la fragilidad de una serif fina;
+     Plus Jakarta Sans es geométrica pero redondeada, legible y amable en cuerpo pequeño. */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  /* ---- ritmo y profundidad ---- */
+  --radius-card: 0.75rem;
+  --radius-pill: 999px;
+  --shadow-soft: 0 1px 2px rgb(35 28 23 / 0.05), 0 8px 24px -12px rgb(35 28 23 / 0.14);
+  --shadow-lift: 0 2px 4px rgb(35 28 23 / 0.07), 0 20px 44px -16px rgb(35 28 23 / 0.24);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-cream-100);
+    color: var(--color-ink-700);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Fraunces es variable: se le pide un eje "soft" alto para redondear los remates. */
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-variation-settings: 'SOFT' 40, 'WONK' 1;
+    color: var(--color-ink-900);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.12;
+  }
+
+  h4,
+  h5,
+  h6 {
+    font-weight: 600;
+    color: var(--color-ink-800);
+  }
+
+  strong {
+    font-weight: 600;
+    color: var(--color-ink-800);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-blush-500);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background-color: var(--color-blush-200);
+    color: var(--color-ink-900);
+  }
+}
+
+@layer components {
+  /* Versalitas espaciadas del logo. Peso 600 para que no se diluyan al reducirlas. */
+  .eyebrow {
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  /* Entrada del texto del carrusel al cambiar de diapositiva. */
+  .animate-slide-in {
+    animation: slide-in 0.55s var(--ease-out-soft) both;
+  }
+
+  @keyframes slide-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* Cinta rodante del banner de venta. El contenido se duplica en el marcado y la
+     pista se desplaza justo la mitad, así que el corte del bucle es invisible. */
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 32s linear infinite;
+  }
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* Rayado diagonal suave para estados vacíos y prendas agotadas. */
+  .surface-hatch {
+    background-image: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 6px,
+      var(--color-cream-200) 6px,
+      var(--color-cream-200) 7px
+    );
+  }
+
+  /* Tarjeta base del panel y de los bloques de formulario. */
+  .panel {
+    background-color: var(--color-cream-50);
+    border: 1px solid rgb(35 28 23 / 0.08);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-soft);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
