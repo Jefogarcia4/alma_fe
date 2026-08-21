@@ -135,6 +135,23 @@
     }
   }
 
+  /* Aparicion del panel de redes: sube un poco y se asienta. Las filas usan la
+     misma animacion con un retardo en linea para que entren escalonadas. */
+  .animate-pop-up {
+    animation: pop-up 0.3s var(--ease-out-soft) both;
+  }
+
+  @keyframes pop-up {
+    from {
+      opacity: 0;
+      transform: translateY(10px) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
   /* Cinta rodante del banner de venta. El contenido se duplica en el marcado y la
      pista se desplaza justo la mitad, así que el corte del bucle es invisible. */
   .marquee-track {

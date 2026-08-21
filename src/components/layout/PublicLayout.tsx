@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { CartDrawer } from '@/components/cart/CartDrawer'
+import { FollowFab } from '@/components/layout/FollowFab'
 import { Footer } from '@/components/layout/Footer'
 import { Header } from '@/components/layout/Header'
 
@@ -29,6 +30,7 @@ export function PublicLayout() {
 
       <Footer />
       <CartDrawer />
+      <FollowFab />
     </div>
   )
 }

@@ -1,7 +1,6 @@
-// lucide dejó de exportar iconos de marca, así que se usan equivalentes genéricos.
-import { Camera, Mail, MessageCircle } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { LogoMark } from '@/components/brand/Logo'
+import { socialChannels, whatsapp } from '@/lib/social'
 
 const columns = [
   {
@@ -39,9 +38,8 @@ export function Footer() {
             </p>
             <div className="flex gap-2">
               {[
-                { href: 'https://instagram.com', label: 'Instagram', Icon: Camera },
-                { href: 'https://wa.me/', label: 'WhatsApp', Icon: MessageCircle },
-                { href: 'mailto:hola@alma.co', label: 'Correo', Icon: Mail },
+                ...socialChannels,
+                { href: whatsapp.href, label: whatsapp.label, Icon: whatsapp.Icon },
               ].map(({ href, label, Icon }) => (
                 <a
                   key={label}
@@ -55,6 +53,16 @@ export function Footer() {
                 </a>
               ))}
             </div>
+
+            <a
+              href={whatsapp.href}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 text-sm text-cream-300 transition-colors hover:text-blush-300"
+            >
+              <whatsapp.Icon className="size-4 shrink-0" aria-hidden />
+              WhatsApp {whatsapp.display}
+            </a>
           </div>
 
           {columns.map((column) => (
@@ -77,9 +85,6 @@ export function Footer() {
 
           <div>
             <h4 className="eyebrow mb-5 text-cream-100">Nuevas historias</h4>
-            <p className="mb-4 text-sm text-cream-400">
-              Avisamos cuando entran piezas únicas. Sin spam, sólo prendas.
-            </p>
             <form
               onSubmit={(e) => e.preventDefault()}
               className="flex gap-2"
