@@ -113,7 +113,7 @@ export function RegisterPage() {
             Regístrate una vez y <span className="italic text-blush-200">compra más rápido</span>
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-cream-300">
-            Déjanos tus datos ahora y, cuando vengas por tus costales, tu comprobante sale en un minuto.
+            Déjanos tus datos ahora y, cuando vengas por tus productos, tu comprobante sale en un minuto.
           </p>
 
           <dl className="mt-10 grid gap-7 sm:grid-cols-3">
