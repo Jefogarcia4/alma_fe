@@ -12,9 +12,13 @@ import { OrderConfirmedPage } from '@/pages/OrderConfirmedPage'
 import { SellPage } from '@/pages/SellPage'
 import { TrackOrderPage } from '@/pages/TrackOrderPage'
 import { AdminCounterSalesPage } from '@/pages/admin/AdminCounterSalesPage'
+import { AdminCustomersPage } from '@/pages/admin/AdminCustomersPage'
 import { AdminDashboardPage } from '@/pages/admin/AdminDashboardPage'
 import { AdminGarmentFormPage } from '@/pages/admin/AdminGarmentFormPage'
 import { AdminGarmentsPage } from '@/pages/admin/AdminGarmentsPage'
+import { AdminInvoiceDetailPage } from '@/pages/admin/AdminInvoiceDetailPage'
+import { AdminInvoiceFormPage } from '@/pages/admin/AdminInvoiceFormPage'
+import { AdminInvoicesPage } from '@/pages/admin/AdminInvoicesPage'
 import { AdminLocalInventoryPage } from '@/pages/admin/AdminLocalInventoryPage'
 import { AdminLoginPage } from '@/pages/admin/AdminLoginPage'
 import { AdminOrdersPage } from '@/pages/admin/AdminOrdersPage'
@@ -64,6 +68,10 @@ export default function App() {
             <Route path="ventas" element={<AdminSellPage />} />
             <Route path="local" element={<AdminCounterSalesPage />} />
             <Route path="local/inventario" element={<AdminLocalInventoryPage />} />
+            <Route path="facturacion" element={<AdminInvoicesPage />} />
+            <Route path="facturacion/nueva" element={<AdminInvoiceFormPage />} />
+            <Route path="facturacion/:id" element={<AdminInvoiceDetailPage />} />
+            <Route path="clientes" element={<AdminCustomersPage />} />
           </Route>
         </Routes>
       </BrowserRouter>

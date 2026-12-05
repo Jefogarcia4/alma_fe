@@ -1,5 +1,15 @@
 import clsx from 'clsx'
-import { Banknote, HandCoins, LayoutDashboard, LogOut, Package, Shirt, Store } from 'lucide-react'
+import {
+  Banknote,
+  HandCoins,
+  LayoutDashboard,
+  LogOut,
+  Package,
+  ReceiptText,
+  Shirt,
+  Store,
+  Users,
+} from 'lucide-react'
 import { Link, NavLink, Navigate, Outlet, useNavigate } from 'react-router-dom'
 import { Logo } from '@/components/brand/Logo'
 import { useAuthStore } from '@/stores/authStore'
@@ -10,6 +20,8 @@ const links = [
   { to: '/admin/pedidos', label: 'Pedidos', Icon: Package, end: false },
   { to: '/admin/ventas', label: 'Saldos', Icon: HandCoins, end: false },
   { to: '/admin/local', label: 'Ventas en local', Icon: Banknote, end: false },
+  { to: '/admin/facturacion', label: 'Facturación', Icon: ReceiptText, end: false },
+  { to: '/admin/clientes', label: 'Clientes', Icon: Users, end: false },
 ]
 
 export function AdminLayout() {
@@ -75,12 +87,13 @@ export function AdminLayout() {
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex items-center justify-between gap-4 border-b border-ink-800/10 bg-cream-50 px-5 py-4 lg:px-8">
+        <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-b border-ink-800/10 bg-cream-50 px-5 py-4 lg:flex-nowrap lg:px-8">
           <div className="lg:hidden">
             <Logo size="sm" />
           </div>
 
-          <nav className="flex gap-1 lg:hidden" aria-label="Navegación del panel">
+          {/* En el teléfono los iconos van en su propia fila: con todas las secciones no caben junto al logo. */}
+          <nav className="order-last flex w-full justify-between gap-1 lg:hidden" aria-label="Navegación del panel">
             {links.map(({ to, Icon, label, end }) => (
               <NavLink
                 key={to}

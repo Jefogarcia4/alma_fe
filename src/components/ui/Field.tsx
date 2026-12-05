@@ -1,4 +1,4 @@
-import clsx from 'clsx'
+import { cn } from '@/lib/cn'
 import type { InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTMLAttributes } from 'react'
 import { useId } from 'react'
 
@@ -56,7 +56,7 @@ export function Input({ label, error, hint, className, id, ...props }: InputProp
         {...props}
         id={inputId}
         aria-invalid={error ? true : undefined}
-        className={clsx(controlStyles, error && 'border-blush-500', className)}
+        className={cn(controlStyles, error && 'border-blush-500', className)}
       />
     </Wrapper>
   )
@@ -78,7 +78,7 @@ export function Textarea({ label, error, hint, className, id, ...props }: Textar
         {...props}
         id={inputId}
         aria-invalid={error ? true : undefined}
-        className={clsx(controlStyles, 'min-h-28 resize-y', error && 'border-blush-500', className)}
+        className={cn(controlStyles, 'min-h-28 resize-y', error && 'border-blush-500', className)}
       />
     </Wrapper>
   )
@@ -100,7 +100,7 @@ export function Select({ label, error, hint, className, id, children, ...props }
         {...props}
         id={inputId}
         aria-invalid={error ? true : undefined}
-        className={clsx(controlStyles, 'appearance-none pr-10', error && 'border-blush-500', className)}
+        className={cn(controlStyles, 'appearance-none pr-10', error && 'border-blush-500', className)}
       >
         {children}
       </select>

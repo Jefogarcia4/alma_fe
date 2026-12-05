@@ -6,6 +6,12 @@ import type {
   CounterSale,
   CounterSaleRequest,
   CounterSaleStats,
+  CreateInvoiceRequest,
+  Customer,
+  CustomerRequest,
+  Invoice,
+  InvoiceEmailResult,
+  InvoiceSummary,
   CatalogFacets,
   CatalogFilters,
   Category,
@@ -187,6 +193,45 @@ export const adminApi = {
 
   deleteCounterCategory: (id: string) =>
     api.delete(`/api/admin/counter-inventory/${id}`).then((r) => r.data),
+
+  listCustomers: (params: { search?: string; page?: number; pageSize?: number }) =>
+    api.get<PagedResult<Customer>>('/api/admin/customers', { params }).then((r) => r.data),
+
+  getCustomer: (id: string) => api.get<Customer>(`/api/admin/customers/${id}`).then((r) => r.data),
+
+  createCustomer: (payload: CustomerRequest) =>
+    api.post<Customer>('/api/admin/customers', payload).then((r) => r.data),
+
+  updateCustomer: (id: string, payload: CustomerRequest) =>
+    api.put<Customer>(`/api/admin/customers/${id}`, payload).then((r) => r.data),
+
+  /** Borra la ficha; sus facturas se conservan con la copia de los datos. */
+  deleteCustomer: (id: string) => api.delete(`/api/admin/customers/${id}`).then((r) => r.data),
+
+  listInvoices: (params: { search?: string; customerId?: string; page?: number }) =>
+    api.get<PagedResult<InvoiceSummary>>('/api/admin/invoices', { params }).then((r) => r.data),
+
+  getInvoice: (id: string) => api.get<Invoice>(`/api/admin/invoices/${id}`).then((r) => r.data),
+
+  createInvoice: (payload: CreateInvoiceRequest) =>
+    api.post<Invoice>('/api/admin/invoices', payload).then((r) => r.data),
+
+  /** Las facturas no se borran: se anulan y quedan en el historial. */
+  voidInvoice: (id: string, reason: string | null) =>
+    api.post<Invoice>(`/api/admin/invoices/${id}/void`, { reason }).then((r) => r.data),
+
+  /** Sube el PDF que generó el panel y el servidor lo manda con su correo de marca. */
+  sendInvoiceEmail: (id: string, pdf: Blob, to: string | null) => {
+    const form = new FormData()
+    form.append('pdf', pdf, 'comprobante.pdf')
+    if (to) form.append('to', to)
+    // Content-Type vacío, como en las fotos: con el JSON por defecto axios aplanaría el FormData.
+    return api
+      .post<InvoiceEmailResult>(`/api/admin/invoices/${id}/email`, form, {
+        headers: { 'Content-Type': undefined },
+      })
+      .then((r) => r.data)
+  },
 
   listCategories: () =>
     api.get<Category[]>('/api/admin/taxonomy/categories').then((r) => r.data),

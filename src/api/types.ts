@@ -354,3 +354,98 @@ export interface CreateGarmentRequest {
 export interface UpdateGarmentRequest extends CreateGarmentRequest {
   status: GarmentStatus
 }
+
+// -------------------------------------------------------- facturación al por mayor
+
+/** Cliente mayorista guardado. Solo el nombre es obligatorio. */
+export interface Customer {
+  id: string
+  name: string
+  /** Cédula o NIT ya normalizado por el servidor: sin puntos ni espacios. */
+  documentNumber: string | null
+  phone: string | null
+  /** En minúscula: el servidor lo normaliza para buscarlo igual. */
+  email: string | null
+  notes: string | null
+  /** Facturas vigentes; las anuladas no cuentan. */
+  invoiceCount: number
+  totalBilled: number
+  lastInvoiceOn: string | null
+  createdAtUtc: string
+}
+
+export interface CustomerRequest {
+  name: string
+  documentNumber: string | null
+  phone: string | null
+  email: string | null
+  notes: string | null
+}
+
+export type InvoiceStatus = 'Issued' | 'Voided'
+
+/** Un lote de la factura: descripción y valor cerrado, sin cantidad × precio. */
+export interface InvoiceItem {
+  id: string
+  description: string
+  amount: number
+}
+
+/**
+ * Factura completa. Los datos del cliente son una copia tomada al emitirla: no cambian
+ * aunque luego se edite la ficha. `issuedOn` es un día suelto (AAAA-MM-DD).
+ */
+export interface Invoice {
+  id: string
+  invoiceNumber: string
+  issuedOn: string
+  status: InvoiceStatus
+  customerId: string | null
+  customerName: string | null
+  customerDocument: string | null
+  customerPhone: string | null
+  customerEmail: string | null
+  notes: string | null
+  total: number
+  items: InvoiceItem[]
+  /** Último envío por correo; nulos si nunca se envió. */
+  emailedTo: string | null
+  emailedAtUtc: string | null
+  voidedAtUtc: string | null
+  voidReason: string | null
+  createdAtUtc: string
+}
+
+export interface InvoiceSummary {
+  id: string
+  invoiceNumber: string
+  issuedOn: string
+  status: InvoiceStatus
+  customerId: string | null
+  customerName: string | null
+  firstItemDescription: string | null
+  itemCount: number
+  total: number
+}
+
+/**
+ * Emisión. Con `customerId` los datos salen de la ficha y los sueltos se ignoran; sin él
+ * se imprimen los que vengan y `saveCustomer` crea además la ficha.
+ */
+export interface CreateInvoiceRequest {
+  customerId: string | null
+  customerName: string | null
+  customerDocument: string | null
+  customerPhone: string | null
+  customerEmail: string | null
+  saveCustomer: boolean
+  issuedOn: string
+  notes: string | null
+  items: { description: string; amount: number }[]
+}
+
+/** Respuesta del envío por correo: a quién salió y cuándo. */
+export interface InvoiceEmailResult {
+  emailedTo: string
+  emailedAtUtc: string
+}
