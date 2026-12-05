@@ -8,6 +8,8 @@ import type {
   CounterSaleStats,
   CreateInvoiceRequest,
   Customer,
+  CustomerRegistrationReceipt,
+  CustomerRegistrationRequest,
   CustomerRequest,
   Invoice,
   InvoiceEmailResult,
@@ -98,6 +100,12 @@ export const sellApi = {
 
   create: (payload: CreateSellSubmissionRequest) =>
     api.post<SellSubmissionReceipt>('/api/sell', payload).then((r) => r.data),
+}
+
+/** Registro de clientes desde el enlace o el QR que la tienda les comparte. */
+export const customerRegistrationApi = {
+  register: (payload: CustomerRegistrationRequest) =>
+    api.post<CustomerRegistrationReceipt>('/api/customers/register', payload).then((r) => r.data),
 }
 
 export const authApi = {

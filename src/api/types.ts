@@ -372,6 +372,25 @@ export interface Customer {
   totalBilled: number
   lastInvoiceOn: string | null
   createdAtUtc: string
+  /** `SelfRegistered`: llegó por el enlace o el QR de registro. */
+  source: CustomerSource
+}
+
+export type CustomerSource = 'Admin' | 'SelfRegistered'
+
+/** Registro público. `website` es el campo trampa: la página nunca lo llena. */
+export interface CustomerRegistrationRequest {
+  name: string
+  documentNumber: string | null
+  phone: string
+  email: string | null
+  acceptsDataPolicy: boolean
+  website: string | null
+}
+
+/** Igual si ya estaba registrado: el formulario no revela quién es cliente. */
+export interface CustomerRegistrationReceipt {
+  name: string
 }
 
 export interface CustomerRequest {

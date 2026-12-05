@@ -1,11 +1,13 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { ChevronLeft, ChevronRight, Pencil, ReceiptText, Search, Trash2, UserPlus, Users, X } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Pencil, QrCode, ReceiptText, Search, Trash2, UserPlus, Users, X } from 'lucide-react'
 import type { FormEvent } from 'react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { getErrorMessage } from '@/api/client'
 import { adminApi } from '@/api/endpoints'
 import type { Customer, CustomerRequest } from '@/api/types'
+import { RegistrationQrPanel } from '@/components/admin/customers/RegistrationQrPanel'
+import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
 import { buttonStyles } from '@/components/ui/buttonStyles'
 import { Input, Textarea } from '@/components/ui/Field'
@@ -180,7 +182,14 @@ function CustomerRow({ customer, isEditing, onEdit }: { customer: Customer; isEd
     <li className={isEditing ? 'bg-blush-50/60' : undefined}>
       <div className="flex flex-wrap items-center gap-x-4 gap-y-3 px-4 py-4">
         <div className="w-full min-w-0 sm:w-auto sm:flex-1">
-          <p className="truncate text-sm font-semibold text-ink-900">{customer.name}</p>
+          <div className="flex min-w-0 items-center gap-2">
+            <p className="truncate text-sm font-semibold text-ink-900">{customer.name}</p>
+            {customer.source === 'SelfRegistered' && (
+              <span className="shrink-0">
+                <Badge tone="sage">Registro en línea</Badge>
+              </span>
+            )}
+          </div>
           <p className="truncate text-xs text-ink-600">{contact || 'Sin cédula ni teléfono'}</p>
           {customer.email && <p className="truncate text-xs text-ink-600">{customer.email}</p>}
           <p className="mt-0.5 text-xs text-ink-500">
@@ -249,6 +258,7 @@ export function AdminCustomersPage() {
   const [page, setPage] = useState(1)
   const [searchInput, setSearchInput] = useState('')
   const [search, setSearch] = useState('')
+  const [showQr, setShowQr] = useState(false)
 
   const { data, isLoading, isFetching, error, refetch } = useQuery({
     queryKey: ['admin', 'customers', 'list', { search, page }],
@@ -266,11 +276,24 @@ export function AdminCustomersPage() {
             Quien compra costales y vuelve. Búscalo aquí o desde la factura y sus datos se llenan solos.
           </p>
         </div>
-        <Link to="/admin/facturacion" className={buttonStyles('secondary')}>
-          <ReceiptText className="size-4" aria-hidden />
-          Facturación
-        </Link>
+        <div className="flex flex-wrap gap-2">
+          <Button
+            type="button"
+            variant={showQr ? 'primary' : 'secondary'}
+            onClick={() => setShowQr((v) => !v)}
+            aria-expanded={showQr}
+            leftIcon={<QrCode className="size-4" aria-hidden />}
+          >
+            Registro con QR
+          </Button>
+          <Link to="/admin/facturacion" className={buttonStyles('secondary')}>
+            <ReceiptText className="size-4" aria-hidden />
+            Facturación
+          </Link>
+        </div>
       </header>
+
+      {showQr && <RegistrationQrPanel onClose={() => setShowQr(false)} />}
 
       <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
         <div className="xl:sticky xl:top-8">

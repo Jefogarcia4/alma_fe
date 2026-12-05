@@ -9,6 +9,7 @@ import { GarmentDetailPage } from '@/pages/GarmentDetailPage'
 import { HomePage } from '@/pages/HomePage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
 import { OrderConfirmedPage } from '@/pages/OrderConfirmedPage'
+import { RegisterPage } from '@/pages/RegisterPage'
 import { SellPage } from '@/pages/SellPage'
 import { TrackOrderPage } from '@/pages/TrackOrderPage'
 import { AdminCounterSalesPage } from '@/pages/admin/AdminCounterSalesPage'
@@ -54,6 +55,7 @@ export default function App() {
             <Route path="pedido" element={<TrackOrderPage />} />
             <Route path="pedido/confirmado/:orderNumber" element={<OrderConfirmedPage />} />
             <Route path="nosotras" element={<AboutPage />} />
+            <Route path="registro" element={<RegisterPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Route>
 
